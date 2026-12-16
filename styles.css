@@ -1,0 +1,464 @@
+/* Elph Fury — download page
+   Identity taken from the game: blood-moon Crimson Savanna title screen,
+   dark navy panels, hard pixel borders, gold hover states. */
+
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('assets/fonts/press-start-2p-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Silkscreen';
+  src: url('assets/fonts/silkscreen-400-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #140810;
+  --ink-deep: #0a0508;
+  --crimson: #ff4c52;
+  --crimson-dark: #841a26;
+  --gold: #f4d688;
+  --gold-hot: #ffe460;
+  --cream: #fff6e4;
+  --sky-top: #100816;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--sky-top);
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  color: var(--cream);
+  background: var(--sky-top);
+  font-family: 'Silkscreen', 'Courier New', monospace;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold-hot);
+  color: var(--ink);
+}
+
+/* ---------- Title-screen backdrop ---------- */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--sky-top);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.scene__vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 85% 75% at 50% 42%, transparent 40%, rgba(8, 3, 12, 0.55) 100%),
+    linear-gradient(to bottom, rgba(16, 8, 22, 0.25), transparent 22%, transparent 78%, rgba(8, 3, 12, 0.35));
+}
+
+.scene__scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(8, 3, 12, 0.18) 0,
+    rgba(8, 3, 12, 0.18) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.twinkle {
+  animation: twinkle 2.8s steps(2, end) infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+/* ---------- Stage ---------- */
+
+.stage {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4.2vh, 36px);
+  margin: 0 auto;
+  padding:
+    calc(clamp(22px, 4.5vh, 48px) + env(safe-area-inset-top))
+    calc(clamp(18px, 4vw, 40px) + env(safe-area-inset-right))
+    calc(clamp(22px, 4.5vh, 44px) + env(safe-area-inset-bottom))
+    calc(clamp(18px, 4vw, 40px) + env(safe-area-inset-left));
+  text-align: center;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.8vh, 16px);
+  animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.8vh, 16px);
+}
+
+.mascot {
+  display: block;
+  width: clamp(92px, 17vmin, 144px);
+  height: auto;
+  image-rendering: pixelated;
+  filter:
+    drop-shadow(0 5px 0 rgba(10, 4, 12, 0.6))
+    drop-shadow(0 0 26px rgba(255, 84, 58, 0.38));
+  animation: bob 2.4s steps(4, end) infinite alternate;
+}
+
+@keyframes bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+
+.logo {
+  margin: 0;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-weight: 400;
+  font-size: clamp(2rem, 8.6vw, 4.25rem);
+  line-height: 1.16;
+  letter-spacing: 0.01em;
+  color: var(--crimson);
+  text-wrap: balance;
+  text-shadow:
+    -0.07em 0 0 var(--ink),
+    0.07em 0 0 var(--ink),
+    0 -0.07em 0 var(--ink),
+    0 0.07em 0 var(--ink),
+    -0.05em -0.05em 0 var(--ink),
+    0.05em -0.05em 0 var(--ink),
+    -0.05em 0.05em 0 var(--ink),
+    0.05em 0.05em 0 var(--ink),
+    0 0.1em 0 var(--crimson-dark),
+    0 0.16em 0 var(--ink),
+    0 0.22em 0 rgba(10, 4, 12, 0.55);
+}
+
+.tagline {
+  margin: 0;
+  font-size: clamp(0.75rem, 1.25vw, 0.95rem);
+  letter-spacing: 0.07em;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+/* ---------- Download buttons ---------- */
+
+.downloads {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  width: min(100%, 540px);
+  margin-top: 2px;
+  animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.14s both;
+}
+
+.dl {
+  --btn: #b02c38;
+  --btn-hi: #cf3a46;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 84px;
+  padding: 13px 16px 15px;
+  text-align: left;
+  text-decoration: none;
+  color: var(--cream);
+  background: var(--btn);
+  border: 3px solid var(--ink);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.28),
+    0 6px 0 var(--ink-deep);
+  transition:
+    transform 0.09s ease-out,
+    box-shadow 0.09s ease-out,
+    background-color 0.12s ease-out,
+    border-color 0.12s ease-out;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dl--windows { --btn: #b02c38; --btn-hi: #cf3a46; }
+.dl--linux   { --btn: #96561a; --btn-hi: #b56b24; }
+.dl--android { --btn: #237a48; --btn-hi: #2c9559; }
+
+.dl.is-suggested {
+  border-color: var(--gold-hot);
+}
+
+.dl:hover {
+  background: var(--btn-hi);
+  border-color: var(--gold-hot);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.26),
+    0 8px 0 var(--ink-deep);
+}
+
+.dl:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.3),
+    0 2px 0 var(--ink-deep);
+}
+
+.dl:focus-visible {
+  outline: 3px solid var(--gold-hot);
+  outline-offset: 4px;
+}
+
+.dl__cursor {
+  display: none;
+  position: absolute;
+  left: -32px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  color: var(--gold-hot);
+  filter: drop-shadow(2px 2px 0 var(--ink));
+  animation: cursor-blink 1s steps(2, end) infinite;
+}
+
+.dl.is-suggested .dl__cursor {
+  display: none;
+}
+
+@keyframes cursor-blink {
+  from { opacity: 1; }
+  to { opacity: 0.25; }
+}
+
+.dl__icon {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 5, 10, 0.34);
+  border: 2px solid rgba(10, 5, 10, 0.55);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08);
+}
+
+.dl__icon svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.dl__text {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.dl__os {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: clamp(0.82rem, 0.5vw + 0.62rem, 1rem);
+  line-height: 1;
+  color: var(--cream);
+  text-shadow: 2px 2px 0 rgba(20, 8, 16, 0.7);
+  white-space: nowrap;
+}
+
+.dl__action {
+  font-size: clamp(0.72rem, 0.4vw + 0.6rem, 0.82rem);
+  line-height: 1.25;
+  color: rgba(255, 246, 228, 0.86);
+  white-space: nowrap;
+}
+
+.latest {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: #e9c98d;
+  text-shadow: 2px 2px 0 var(--ink);
+  animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.28s both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Desktop layout ---------- */
+
+@media (min-width: 900px) {
+  .downloads {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: min(100%, 980px);
+    padding-inline: 26px;
+  }
+
+  .dl {
+    min-height: 96px;
+    padding: 15px 18px 17px;
+    gap: 14px;
+  }
+
+  .dl__icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .dl__icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .dl.is-suggested .dl__cursor {
+    display: block;
+  }
+}
+
+/* ---------- Short landscape screens (phones sideways) ---------- */
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .stage {
+    gap: 12px;
+    padding-top: calc(12px + env(safe-area-inset-top));
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .hero {
+    flex-direction: row;
+    gap: 14px;
+  }
+
+  .mascot {
+    width: 62px;
+  }
+
+  .logo {
+    font-size: clamp(1.35rem, 6.2vh, 2.1rem);
+  }
+
+  .hero__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+  }
+
+  .tagline {
+    font-size: 0.72rem;
+  }
+
+  .downloads {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: min(100%, 760px);
+    padding-inline: 0;
+  }
+
+  .dl {
+    min-height: 60px;
+    padding: 7px 8px 9px;
+    gap: 8px;
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.24),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.28),
+      0 4px 0 var(--ink-deep);
+  }
+
+  .dl__icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .dl__icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .dl__text {
+    gap: 5px;
+  }
+
+  .dl__os {
+    font-size: 0.66rem;
+  }
+
+  .dl__action {
+    font-size: 0.62rem;
+    white-space: normal;
+  }
+
+  .dl__cursor,
+  .dl.is-suggested .dl__cursor {
+    display: none;
+  }
+
+  .latest {
+    font-size: 0.68rem;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
